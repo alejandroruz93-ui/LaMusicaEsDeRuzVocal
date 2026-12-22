@@ -1,0 +1,18 @@
+name: Compilar VST3 (Windows)
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - name: Subir el plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaMusicaEsDeRuzVocal-VST3-Windows
+          path: build/LaMusicaEsDeRuzVocal_artefacts/Release/VST3/LaMusicaEsDeRuzVocal.vst3
